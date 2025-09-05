@@ -76,13 +76,13 @@ const loadCharge = async () => {
         return
     }
     try {
-        const url = `${API_BASE_URL}/api/v1/player/charge`
+        const url = `${API_BASE_URL}/player/charge`
         const response = await fetch(url, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ userId: uid })
+            body: JSON.stringify({ userId: parseInt(uid) })
         })
         const result = await response.json()
         if (result.stat !== 1) {
@@ -120,18 +120,20 @@ const sendTicket = async () => {
         return
     }
     try {
-        const url = `${API_BASE_URL}/api/v1/player/sendticket`
+        const url = `${API_BASE_URL}/player/sendticket`
         const response = await fetch(url, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ userId: uid, ticketId: chosenTicket.value })
+            body: JSON.stringify({ userId: parseInt(uid), ticketId: parseInt(chosenTicket.value) })
         })
         const data = await response.json()
         alert(data.msg)
+        loadCharge()
     } catch (error) {
         console.error('请求失败:', error)
+        loadCharge()
         alert('请求出错，请检查网络设置后重试。')
     }
 }

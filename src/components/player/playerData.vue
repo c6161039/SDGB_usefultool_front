@@ -41,11 +41,11 @@ const updateData = async () => {
     }
     isUpdating.value = true
     try {
-        const url = `${API_BASE_URL}/api/v1/player/updatedata`
+        const url = `http://localhost:8080/user/update-data`
         const response = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ userId: uid })
+            body: JSON.stringify({ userId: parseInt(uid) })
         })
         const result = await response.json()
         alert(result.msg)

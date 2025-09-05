@@ -782,6 +782,142 @@ ol.dot li:before {
 	position: relative;
 	overflow: hidden;
 }
+
+.custom_btn {
+	display: inline-block;
+	padding: 12px 24px;
+	border: none;
+	border-radius: 10px;
+	font-size: 16px;
+	font-weight: bold;
+	text-decoration: none;
+	text-align: center;
+	transition: all 0.3s ease;
+	cursor: pointer;
+	position: relative;
+	overflow: hidden;
+	box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2), 0 6px 15px rgba(0, 0, 0, 0.1);
+	transform: translateY(0);
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.custom_btn_primary {
+	background: linear-gradient(135deg, #51bcf3 0%, #2e94f4 100%);
+	color: #fff;
+	border: 2px solid #1e7ed4;
+}
+
+.custom_btn_primary:hover {
+	background: linear-gradient(135deg, #61ccff 0%, #3ea4ff 100%);
+	transform: translateY(-2px);
+	box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.custom_btn_primary:active {
+	transform: translateY(2px);
+	box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2), 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.custom_btn_secondary {
+	background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+	color: #2e94f4;
+	border: 2px solid #51bcf3;
+}
+
+.custom_btn_secondary:hover {
+	background: linear-gradient(135deg, #f8fdff 0%, #e8f4ff 100%);
+	transform: translateY(-2px);
+	box-shadow: 0 6px 0 rgba(46, 148, 244, 0.2), 0 8px 20px rgba(46, 148, 244, 0.15);
+}
+
+.custom_btn_secondary:active {
+	transform: translateY(2px);
+	box-shadow: 0 2px 0 rgba(46, 148, 244, 0.2), 0 3px 8px rgba(46, 148, 244, 0.1);
+}
+
+.custom_btn_success {
+	background: linear-gradient(135deg, #7cbc29 0%, #5a9b1a 100%);
+	color: #fff;
+	border: 2px solid #4a8b0a;
+}
+
+.custom_btn_success:hover {
+	background: linear-gradient(135deg, #8ccc39 0%, #6aab2a 100%);
+	transform: translateY(-2px);
+	box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2), 0 8px 20px rgba(124, 188, 41, 0.3);
+}
+
+.custom_btn_success:active {
+	transform: translateY(2px);
+	box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2), 0 3px 8px rgba(124, 188, 41, 0.2);
+}
+
+.custom_btn_danger {
+	background: linear-gradient(135deg, #e60000 0%, #b30000 100%);
+	color: #fff;
+	border: 2px solid #990000;
+}
+
+.custom_btn_danger:hover {
+	background: linear-gradient(135deg, #ff1010 0%, #cc0000 100%);
+	transform: translateY(-2px);
+	box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2), 0 8px 20px rgba(230, 0, 0, 0.3);
+}
+
+.custom_btn_danger:active {
+	transform: translateY(2px);
+	box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2), 0 3px 8px rgba(230, 0, 0, 0.2);
+}
+
+.custom_btn_small {
+	padding: 8px 16px;
+	font-size: 14px;
+	border-radius: 8px;
+}
+
+.custom_btn_large {
+	padding: 16px 32px;
+	font-size: 18px;
+	border-radius: 12px;
+}
+
+.custom_btn:disabled,
+.custom_btn_disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	transform: none !important;
+	box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1), 0 3px 8px rgba(0, 0, 0, 0.05) !important;
+	pointer-events: none;
+}
+
+.custom_btn_group {
+	display: inline-flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.custom_btn_group .custom_btn {
+	margin: 0;
+}
+
+.custom_btn_icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+.custom_btn_icon img {
+	width: 20px;
+	height: 20px;
+	vertical-align: middle;
+}
+
+.custom_btn_fullwidth {
+	width: 100%;
+	display: block;
+}
 input[type=text].pager {
 	display: inline;
 	width: 40px;

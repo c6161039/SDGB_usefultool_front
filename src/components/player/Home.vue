@@ -5,6 +5,27 @@ import { API_BASE_URL } from '../../config.js'  // 根据项目路径修改
 
 const { t } = useI18n()
 
+const blackhole = async () => {
+    const uid = getCookie('userId')
+    if (!uid || !isValidUserId(uid)) {
+        alert('登录失败，请重试。')
+        return
+    }
+    try {
+        const url = `http://localhost:8080/user/update-data`
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId: parseInt(uid) })
+        })
+        const result = await response.json()
+        alert(result.msg)
+    } catch (error) {
+        console.error('请求失败:', error)
+        alert('请求出错，请检查网络设置后重试。')
+    }
+}
+
 // 校验是否为8位纯数字的正则表达式
 const isValidUserId = (value) => /^[0-9]{8}$/.test(value)
 
@@ -77,31 +98,31 @@ const redirectToError = (code, msg) => {
 // 使用 POST 方法，并以 Cookie 中的 userId 作为请求参数
 const fetchPreviewData = async (uid) => {
     try {
-        const url = `${API_BASE_URL}/api/v1/player/preview`
+        const url = `http://192.168.0.166:8080/query/user`
         const response = await fetch(url, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ userId: uid })
+            body: JSON.stringify({ userId: parseInt(uid) })
         })
         const data = await response.json()
         // 如果接口返回的 stat 不为 1，重定向到错误页面（错误代码 100001）
-        if (data.stat !== 1) {
-            redirectToError(100001, '登录失败，请重试。')
-            return
-        }
+        // if (data.stat !== 1) {
+        //     redirectToError(100001, '登录失败，请重试。')
+        //     return
+        // }
         // 更新响应式变量
-        playerName.value = data.data.userName
-        playerRating.value = data.data.playerRating
-        totalAwake.value = data.data.totalAwake
-        iconId.value = data.data.iconId
-        lastDataVersion.value = data.data.lastDataVersion
-        lastRomVersion.value = data.data.lastRomVersion
-        lastLoginDate.value = data.data.lastLoginDate
-        lastPlayDate.value = data.data.lastPlayDate
-        banState.value = data.data.banState
-        if (data.data.isLogin === true) {
+        playerName.value = data.userName
+        playerRating.value = data.playerRating
+        totalAwake.value = data.totalAwake
+        iconId.value = data.iconId
+        lastDataVersion.value = data.lastDataVersion
+        lastRomVersion.value = data.lastRomVersion
+        lastLoginDate.value = data.lastLoginDate
+        lastPlayDate.value = data.lastPlayDate
+        banState.value = data.banState
+        if (data.isLogin === true) {
             isLogin.value = '已登录'
         } else {
             isLogin.value = '未登录'
@@ -142,7 +163,7 @@ onMounted(() => {
             <div class="p_l_10 f_l">
                 <div class="trophy_block trophy_Rainbow p_3 t_c f_0">
                     <div class="trophy_inner_block f_13">
-                        <span>怂别用，用别怂</span>
+                        <span>YUAN SHEN</span>
                     </div>
                 </div>
                 <div class="m_b_5">
@@ -167,7 +188,7 @@ onMounted(() => {
         </div>
         <img loading="lazy" src="/img/gameasset/chara/UI_Chara_000101.png" class="w_120 m_t_10 f_r" />
         <div class="comment_block break f_l f_12">
-            <div class="comment_inner_block">{{ playerName }}，你好呀！欢迎使用舞萌DX科技专页~</div>
+            <div class="comment_inner_block">{{ playerName }}</div>
             <div class="comment_inner_block">你目前的登录状态是：{{ isLogin }}</div>
             <div class="comment_inner_block">你上一次游玩的大版本是：{{ lastRomVersion }}</div>
             <div class="comment_inner_block">你目前的游戏存档版本是：{{ lastDataVersion }}</div>
@@ -175,6 +196,11 @@ onMounted(() => {
             <div class="comment_inner_block">你上一次游玩的时间是：{{ lastPlayDate }}</div>
             <div class="comment_inner_block">你账号的封禁状态是：BS-{{ banState }}</div>
             <div class="comment_inner_block">以上数据从账号预览接口实时获取，有些数据可能并未返回，仅供参考。</div>
+        </div>
+        <div class="m_t_10" style="text-align: center;">
+            <button class="custom_btn custom_btn_danger custom_btn_small" @click="blackhole()">
+                关进小黑屋
+            </button>
         </div>
         <div class="clearfix"></div>
     </div>
